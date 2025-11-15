@@ -1,0 +1,212 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Quiz Aeronautico - 100 Domande</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f0f0f0;
+  margin: 0; 
+  padding: 20px;
+}
+#card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  width: 700px;
+  max-width: 95%;
+  margin: auto;
+}
+button {
+  margin: 5px 0;
+  padding: 10px 14px;
+  font-size: 16px;
+  width: 100%;
+  text-align: left;
+}
+.correct {
+  color: green;
+  font-weight: bold;
+}
+.wrong {
+  color: red;
+  font-weight: bold;
+}
+.nav {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+
+<script>
+// TUTTE LE 100 DOMANDE
+let questions = [
+  {"question":"Quale principio stabilisce che gli Stati hanno sovranità completa e esclusiva sullo spazio aereo sopra il proprio territorio?","A":"Convenzione di Parigi 1919","B":"Convenzione di Tokyo 1963","C":"Annesso 6 ICAO","correct":"A"},
+  {"question":"La Convenzione di Chicago del 1944 ha istituito:","A":"ICAO","B":"EASA","C":"ENAC","correct":"A"},
+  {"question":"Quale tra questi aeromobili NON è soggetto alla normativa dell’aviazione civile internazionale?","A":"Aeromobile passeggeri","B":"Aeromobile privato","C":"Aeromobile di Stato","correct":"C"},
+  {"question":"Gli aeromobili di Stato includono:","A":"Solo aeromobili militari","B":"Aeromobili militari, doganali e di polizia","C":"Velivoli governativi VIP","correct":"B"},
+  {"question":"Quale ente cura l’applicazione della normativa aeronautica in Italia?","A":"ICAO","B":"EASA","C":"ENAC","correct":"C"},
+  {"question":"Quale tra questi è un compito primario dell’ENAC?","A":"Emissione dei SARPs","B":"Certificazione di piloti e aeromobili","C":"Approvazione della Convenzione di Chicago","correct":"B"},
+  {"question":"Gli Annex ICAO sono:","A":"Regole europee","B":"Standard e pratiche raccomandate","C":"Procedure militari","correct":"B"},
+  {"question":"Quale settore NON è coperto dagli Annex ICAO?","A":"Licenze del personale","B":"Aeronavigabilità","C":"Addestramento militare","correct":"C"},
+  {"question":"La EASA è stata istituita per:","A":"Imporre standard globali","B":"Uniformare la sicurezza negli Stati UE","C":"Gestire l’aviazione militare","correct":"B"},
+  {"question":"La normativa di bandiera riguarda:","A":"Regole della circolazione aerea","B":"Responsabilità e obblighi dell’operatore","C":"Standard aeroportuali","correct":"B"},
+  {"question":"La responsabilità della sicurezza delle operazioni commerciali ricade su:","A":"ICAO","B":"EASA","C":"L’operatore","correct":"C"},
+  {"question":"La normativa militare è:","A":"Soggetta alla Convenzione di Chicago","B":"Autonoma rispetto alla civile","C":"Identica alla normativa civile","correct":"B"},
+  {"question":"Lo strumento con cui l’ICAO stabilisce obblighi minimi è:","A":"Regolamenti UE","B":"Annex","C":"MOE","correct":"B"},
+  {"question":"Gli Stati devono applicare i SARPs:","A":"Automaticamente","B":"Recependoli nella normativa nazionale","C":"Inserendoli nell’AFM","correct":"B"},
+  {"question":"Chi regolamenta direttamente le operazioni commerciali nell’UE?","A":"ICAO","B":"EASA","C":"ENAC","correct":"B"},
+  {"question":"Quale documento autorizza un aeromobile a volare legalmente?","A":"Certificato medico del pilota","B":"Certificato di aeronavigabilità","C":"Manuale di volo","correct":"B"},
+  {"question":"Quale regolamento europeo riguarda le operazioni di volo?","A":"Codice della Navigazione","B":"Annex ICAO","C":"Regolamento UE 965/2012","correct":"C"},
+  {"question":"Normativa primaria e secondaria:","A":"Primaria = legge; secondaria = regolamento","B":"Primaria = ICAO; secondaria = UE","C":"Primaria = facoltativa; secondaria = obbligatoria","correct":"A"},
+  {"question":"Gli Stati possono emanare regolamenti propri quando:","A":"Mai","B":"Solo se approvati dall’ICAO","C":"Sono coerenti con le normative internazionali","correct":"C"},
+  {"question":"Il Codice della Navigazione regola:","A":"Solo voli di Stato","B":"Solo aviazione militare","C":"L’intero settore aeronautico civile nazionale","correct":"C"},
+  {"question":"Differenza tra aeromobili di Stato e civili?","A":"Gli aeromobili di Stato non seguono la normativa civile","B":"I civili non possono trasportare armi","C":"I civili non possono operare voli internazionali","correct":"A"},
+  {"question":"L’ECAC è:","A":"Un’istituzione normativa","B":"Un organismo politico-consultivo","C":"Un ente investigativo","correct":"B"},
+  {"question":"Il manuale operativo di un operatore deve essere approvato da:","A":"ICAO","B":"ENAC","C":"FAA","correct":"B"},
+  {"question":"L’addestramento del personale operativo è responsabilità di:","A":"ICAO","B":"Operatore","C":"Aeroporto","correct":"B"},
+  {"question":"La normativa di esercizio include:","A":"Limiti strutturali","B":"Procedure operative dell’operatore","C":"Requisiti del Type Certificate","correct":"B"},
+
+  {"question":"Le operazioni devono seguire il:","A":"AFM","B":"Manuale operativo approvato","C":"Annex 2","correct":"B"},
+  {"question":"Chi vigila sugli operatori in Italia?","A":"ENAC","B":"EASA","C":"Ministero della Difesa","correct":"A"},
+  {"question":"Responsabilità finale della conformità operativa:","A":"Direttore Operazioni","B":"Comandante","C":"Operatore","correct":"C"},
+  {"question":"Le norme ICAO diventano vincolanti quando:","A":"Sono trasformate in legge nazionale","B":"Le firma un pilota","C":"Le approva l’aeroporto","correct":"A"},
+  {"question":"Stato che non applica SARPs deve:","A":"Notificare ICAO","B":"Aggiornare AFM","C":"Chiedere autorizzazione a EASA","correct":"A"},
+  {"question":"Infrazioni aeronautiche in Italia sono nel:","A":"Codice Penale","B":"Codice della Navigazione","C":"Annex 6","correct":"B"},
+  {"question":"EASA emette AD per:","A":"Aerei registrati UE","B":"Tutti gli aerei del mondo","C":"Solo aeromobili USA","correct":"A"},
+  {"question":"Aeromobile (Codice Navigazione):","A":"Veicoli > 150kg","B":"Macchina che si sostiene nell’aria","C":"Solo elicotteri","correct":"B"},
+  {"question":"Responsabilità penale incidente ricade su:","A":"Persona fisica con colpa","B":"Costruttore","C":"Aeroporto","correct":"A"},
+  {"question":"Trasporto pubblico passeggeri regolato da:","A":"Regolamenti tecnici e operativi","B":"Solo Annex ICAO","C":"Norme militari","correct":"A"},
+  {"question":"ICAO è agenzia dell’:","A":"ONU","B":"UE","C":"NATO","correct":"A"},
+  {"question":"ECAC è:","A":"Consultivo politico","B":"Normativo","C":"Militare","correct":"A"},
+  {"question":"Certificato immatricolazione attesta:","A":"Nazionalità aeromobile","B":"Potenza del motore","C":"Validità MEL","correct":"A"},
+  {"question":"Certificato aeronavigabilità revocato se:","A":"Non si rispetta manutenzione","B":"Cambia comandante","C":"Cambia hangar","correct":"A"},
+  {"question":"Comandante è responsabile di:","A":"Sicurezza e condotta del volo","B":"Gestione passeggeri","C":"Revisione MOE","correct":"A"},
+  {"question":"Materiale guida EASA:","A":"AMC e GM","B":"SARPs","C":"ODR","correct":"A"},
+  {"question":"Certificato operativo sospeso se:","A":"Operatore viola sicurezza","B":"Cambia logo","C":"Lo chiede pilota","correct":"A"},
+  {"question":"In emergenza comandante può:","A":"Agire come necessario","B":"Ignorare ogni legge","C":"Atterrare ovunque senza limiti","correct":"A"},
+  {"question":"Aeromobili di Stato seguono:","A":"Norme militari nazionali","B":"Norme ICAO","C":"Norme EASA","correct":"A"},
+  {"question":"Regole della circolazione derivano da:","A":"Annex ICAO","B":"AFM","C":"Codice Navigazione","correct":"A"},
+  {"question":"Aeromobili devono essere registrati presso:","A":"Registro nazionale","B":"ICAO","C":"Eurocontrol","correct":"A"},
+  {"question":"Manuale operativo deve essere:","A":"Approvato dall’autorità","B":"Verificato dal pilota","C":"Scritto da ICAO","correct":"A"},
+  {"question":"Normativa nazionale più severa se:","A":"Viene notificata differenza","B":"Lo decide il comandante","C":"Lo chiede il costruttore","correct":"A"},
+  {"question":"Regolamento operativo UE per il trasporto aereo commerciale:","A":"965/2012","B":"748/2012","C":"Annex 14","correct":"A"},
+  {"question":"Registro aeronautico contiene:","A":"Dati aeromobili immatricolati","B":"Licenze piloti","C":"Procedure operative","correct":"A"},
+
+  {"question":"Il certificato di immatricolazione deve essere a bordo:","A":"Solo nei voli internazionali","B":"In tutti i voli","C":"Solo in voli IFR","correct":"B"},
+  {"question":"Aeromobile nel Codice Navigazione è un bene:","A":"Immateriale","B":"Mobile registrato","C":"Demaniale","correct":"B"},
+  {"question":"Comandante può deviare dalle regole quando:","A":"C’è un’emergenza che richiede misure immediate","B":"È in ritardo","C":"Vuole cambiare rotta","correct":"A"},
+  {"question":"Funzione ENAC:","A":"Approvare manuali operativi","B":"Scrivere SARPs ICAO","C":"Certificare piloti militari","correct":"A"},
+  {"question":"ICAO non ha potere diretto perché:","A":"Gli Stati devono recepire le norme","B":"È un ente privato","C":"Ha poteri militari","correct":"A"},
+  {"question":"Il pilota è responsabile di:","A":"Sicurezza e condotta del volo","B":"Addestramento equipaggio","C":"Approvazione MEL","correct":"A"},
+  {"question":"Responsabilità della manutenzione:","A":"Operatore","B":"Pilota","C":"Aeroporto","correct":"A"},
+  {"question":"Requisiti minimi di equipaggiamento:","A":"MEL","B":"AFM","C":"AIP","correct":"A"},
+  {"question":"Regolamenti europei hanno valore:","A":"Obbligatorio","B":"Solo consultivo","C":"Solo per voli IFR","correct":"A"},
+  {"question":"Sovranità sullo spazio aereo deriva da:","A":"Convenzione di Parigi","B":"Annex 2","C":"Documento ENAC","correct":"A"},
+  {"question":"Il comandante deve informare l’autorità:","A":"Appena possibile","B":"Prima del decollo","C":"Soltanto a fine volo","correct":"A"},
+  {"question":"Il Codice della Navigazione disciplina:","A":"La navigazione aerea nazionale","B":"Solo trasporto commerciale","C":"Solo aviazione militare","correct":"A"},
+  {"question":"Volo speciale (ferry flight) autorizzato da:","A":"Autorità nazionale","B":"ICAO","C":"Costruttore","correct":"A"},
+  {"question":"Un operatore commerciale deve avere:","A":"AOC/COA","B":"Licenza Part-66","C":"WDM","correct":"A"},
+  {"question":"La differenza tra norme civili e militari deriva da:","A":"Tipo di operazioni e finalità","B":"Peso dell’aeromobile","C":"Regole ICAO","correct":"A"},
+  {"question":"Norme tecniche EASA pubblicate come:","A":"AMC e GM","B":"SARPs","C":"STC","correct":"A"},
+  {"question":"Un velivolo è aeromobile quando:","A":"Si sostiene con la reazione dell’aria","B":"Ha equipaggio a bordo","C":"È registrato","correct":"A"},
+  {"question":"Il comandante deve rifiutare il volo quando:","A":"Non sono soddisfatte le condizioni di sicurezza","B":"È in ritardo","C":"L’aeroporto è trafficato","correct":"A"},
+  {"question":"Le sanzioni amministrative sono gestite da:","A":"ENAC","B":"ICAO","C":"Gli aeroporti","correct":"A"},
+  {"question":"Il trasporto commerciale è regolato da:","A":"Regolamento 965/2012","B":"Codice della Navigazione","C":"Annex 14","correct":"A"},
+  {"question":"Un aeromobile è in stato di aeronavigabilità quando:","A":"Conforme al TC ed è sicuro","B":"Ha il transponder","C":"Ha superato un A-check","correct":"A"},
+  {"question":"La responsabilità civile per danni a terzi è di:","A":"Esercente","B":"Pilota","C":"Aeroporto","correct":"A"},
+  {"question":"La registrazione di un aeromobile serve a:","A":"Identificare proprietà e nazionalità","B":"Permettere voli IFR","C":"Consente uso militare","correct":"A"},
+  {"question":"I regolamenti nazionali non possono contraddire:","A":"Norme ICAO applicabili","B":"Manuale operativo","C":"Volontà del pilota","correct":"A"},
+  {"question":"Un operatore che viola le norme di sicurezza:","A":"È ispezionato e sanzionato","B":"È premiato","C":"È esentato","correct":"A"},
+
+  {"question":"Le norme sull’investigazione degli incidenti fanno riferimento a:","A":"Annex 13 ICAO","B":"Regolamento 965/2012","C":"Codice della Navigazione","correct":"A"},
+  {"question":"Un incidente ICAO implica:","A":"Morte/lesioni gravi o danni strutturali significativi","B":"Solo danni lievi","C":"Qualsiasi deviazione dalla rotta","correct":"A"},
+  {"question":"Aerodromo secondo ICAO è:","A":"Area destinata ad atterraggio/decollo e movimento aeromobili","B":"Solo aeroporti internazionali","C":"Solo piste asfaltate","correct":"A"},
+  {"question":"In Italia, investigazione tecnica incidenti da:","A":"ANSV","B":"ENAC","C":"EASA","correct":"A"},
+  {"question":"ANSV è:","A":"Organo indipendente di investigazione","B":"Ente regolatore","C":"Compagnia aerea","correct":"A"},
+  {"question":"Loss of separation è:","A":"Serious incident","B":"Incidente","C":"Evento non rilevante","correct":"A"},
+  {"question":"Il rapporto finale di un’investigazione contiene:","A":"Raccomandazioni di sicurezza","B":"Responsabilità penali","C":"Nomi dei colpevoli","correct":"A"},
+  {"question":"Codice della Navigazione assegna al comandante:","A":"Responsabilità di direzione volo e sicurezza","B":"Decisioni commerciali","C":"Gestione dell’aeroporto","correct":"A"},
+  {"question":"In necessità il comandante può:","A":"Adottare misure urgenti per la sicurezza","B":"Ignorare ogni norma sempre","C":"Rifiutare assistenza ATC","correct":"A"},
+  {"question":"Le regole dell’aria sono definite da:","A":"Annex 2 ICAO","B":"Documento ENAC GEN02","C":"Reg. 748/2012","correct":"A"},
+  {"question":"Danni a terzi in superficie:","A":"Responsabilità dell’esercente","B":"Responsabilità del pilota","C":"Responsabilità ANSV","correct":"A"},
+  {"question":"Il comandante deve verificare prima del volo:","A":"Documenti a bordo e condizioni di sicurezza","B":"Che ci sia bel tempo","C":"Che le luci dell’aeroporto funzionino","correct":"A"},
+  {"question":"Immatricolazione di un aeromobile serve a:","A":"Identificare nazionalità e proprietario","B":"Registrare i piloti","C":"Consentire voli IFR","correct":"A"},
+  {"question":"La limitazione “VFR only” è riportata:","A":"Su certificato di aeronavigabilità o AFM","B":"Sul MEL","C":"Sul WDM","correct":"A"},
+  {"question":"Un aerodromo certificato segue gli standard:","A":"Annex 14","B":"Annex 1","C":"Reg. 1321/2014","correct":"A"},
+  {"question":"Gli Stati possono essere più severi di ICAO se:","A":"Notificano le differenze","B":"Non superano vincoli EASA","C":"Non influenzano i voli VFR","correct":"A"},
+  {"question":"Navigabilità può essere sospesa se:","A":"La manutenzione non è adeguata","B":"Il pilota cambia compagnia","C":"Cambia la livrea","correct":"A"},
+  {"question":"Norme per aeroporti militari:","A":"Specifiche della Forza Armata","B":"Uguali a quelle civili","C":"Gestite da EASA","correct":"A"},
+  {"question":"Responsabilità penale incidente:","A":"Persona fisica con colpa","B":"Comandante sempre","C":"Operatore","correct":"A"},
+  {"question":"Documenti obbligatori a bordo:","A":"Certificato di immatricolazione e di aeronavigabilità","B":"Certificato medico del pilota","C":"Attestato manutenzione","correct":"A"},
+  {"question":"ANSV può emettere:","A":"Raccomandazioni di sicurezza","B":"Sanzioni penali","C":"Licenze","correct":"A"},
+  {"question":"Raccomandazioni ANSV sono:","A":"Non obbligatorie ma importanti per la sicurezza","B":"Giuridicamente vincolanti","C":"Segrete","correct":"A"},
+  {"question":"La sede dell’ICAO è:","A":"Montreal","B":"Roma","C":"Bruxelles","correct":"A"},
+  {"question":"Il registro aeronautico serve a:","A":"Registrare aeromobili e informazioni giuridiche","B":"Registrare aeroporti","C":"Registrare incidenti","correct":"A"},
+  {"question":"Conformità tecnica dell’aeromobile ricade su:","A":"Operatore","B":"Pilota","C":"Aeroporto","correct":"A"}
+];
+
+let index = 0;  // indice domanda corrente
+
+function renderQuestion() {
+  const q = questions[index];
+  document.getElementById("q_text").innerHTML = (index+1) + ". " + q.question;
+  document.getElementById("btnA").innerHTML = "A) " + q.A;
+  document.getElementById("btnB").innerHTML = "B) " + q.B;
+  document.getElementById("btnC").innerHTML = "C) " + q.C;
+  document.getElementById("result").innerHTML = "";
+  document.getElementById("progress").innerHTML =
+    "Domanda " + (index+1) + " di " + questions.length;
+}
+
+function checkAnswer(letter) {
+  const correct = questions[index].correct;
+  if(letter === correct) {
+    document.getElementById("result").innerHTML =
+      "<span class='correct'>✔ CORRETTA</span>";
+  } else {
+    document.getElementById("result").innerHTML =
+      "<span class='wrong'>✘ SBAGLIATA</span> (Risposta giusta: " + correct + ")";
+  }
+}
+
+function nextQ() {
+  if(index < questions.length - 1) {
+    index++;
+    renderQuestion();
+  }
+}
+
+function prevQ() {
+  if(index > 0) {
+    index--;
+    renderQuestion();
+  }
+}
+</script>
+
+</head>
+
+<body onload="renderQuestion()">
+
+<div id="card">
+  <h2 id="progress">Caricamento...</h2>
+  <p id="q_text"></p>
+
+  <button onclick="checkAnswer('A')" id="btnA">A)</button>
+  <button onclick="checkAnswer('B')" id="btnB">B)</button>
+  <button onclick="checkAnswer('C')" id="btnC">C)</button>
+
+  <p id="result"></p>
+
+  <div class="nav">
+    <button onclick="prevQ()">⬅ Indietro</button>
+    <button onclick="nextQ()">Avanti ➡</button>
+  </div>
+</div>
+
+</body>
+</html>
